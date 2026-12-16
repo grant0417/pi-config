@@ -1,0 +1,9 @@
+__pycache__/
+.env*
+.pi/
+auth.json
+settings.json
+models*.json
+profile-folders.json
+sessions/
+*.jsonl
