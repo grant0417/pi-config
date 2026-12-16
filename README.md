@@ -17,11 +17,28 @@ source "$HOME/Documents/pi-config/pi.zsh"
 | `pi work` | Launch Work once. |
 | `command pi` | Bypass the shell function. |
 
-Work uses the existing `~/.pi/agent`. Personal starts clean under `~/.pi/profiles/personal`; use `/login` there. Configure favorites in each profile with `/scoped-models`, save with Ctrl+S, then use Ctrl+L to pick or Ctrl+P to cycle.
+Work uses the existing `~/.pi/agent`. Personal starts clean under `~/.pi/profiles/personal`; use `/login` there. Pi's built-in `/scoped-models`, Ctrl+L and Ctrl+P remain independent of the picker below.
 
 Folder choices live in `~/.pi/profile-folders/`, never in a project. A choice applies to all descendants, so avoid selecting your home directory unless you intend a broad default. Noninteractive calls through the function require a saved or explicit profile. Scripts invoking the Pi binary directly are unchanged.
 
 Profiles separate Pi's stored logins, settings and default session directories. They are not sandboxes: environment credentials, project settings, explicit session paths and filesystem access can cross profiles.
+
+## Model picker
+
+From the repo root, link the extension once and run `/reload` in any open sessions:
+
+```sh
+for dir in ~/.pi/agent ~/.pi/profiles/personal; do
+  mkdir -p "$dir/extensions"
+  ln -s "$PWD/extensions/picker.ts" "$dir/extensions/picker.ts"
+done
+```
+
+Open **Alt+M** or `/pick`. Type to search all available models by provider, name or ID, or start with `/pick opus`. Use arrows to move, Enter to expand a provider or switch models, Tab to toggle a favorite, and Esc to close. **Alt+N** cycles available favorites in the order you pinned them.
+
+The footer shows the profile. Stars and the last five distinct model selections are stored as IDs in that profile's `model-picker.json`. Model switches apply to the session, not the startup default. Search includes models outside Pi's cycling scope.
+
+Run `zsh -f test-picker.zsh` with tmux and Pi to exercise the picker offline using temporary profiles and a placeholder key.
 
 ## Extensions
 
