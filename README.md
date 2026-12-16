@@ -23,6 +23,10 @@ Folder choices live in `~/.pi/profile-folders/`, never in a project. A choice ap
 
 Profiles separate Pi's stored logins, settings and default session directories. They are not sandboxes: environment credentials, project settings, explicit session paths and filesystem access can cross profiles.
 
+## Vertex AI (optional)
+
+Put a Google Cloud project ID on one line in `~/.pi/agent/vertex-project` for Work or `~/.pi/profiles/personal/vertex-project` for Personal. The launcher sets the project, quota project and global location for that Pi process and its children, and unsets `GOOGLE_CLOUD_API_KEY` to use Application Default Credentials. Run `gcloud auth application-default login` if needed. The launcher does not change the active gcloud configuration.
+
 ## Model picker
 
 From the repo root, link the extension once and run `/reload` in any open sessions:

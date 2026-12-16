@@ -10,6 +10,10 @@ export PATH=$HOME:$PATH
 cd "$HOME"
 mkdir -p 'a b/profile'
 print -r -- '#!/bin/sh
+if [ "$1" = vertex ]; then
+  echo "$GOOGLE_CLOUD_PROJECT:$GOOGLE_CLOUD_QUOTA_PROJECT:$GOOGLE_CLOUD_LOCATION:$GOOGLE_CLOUD_API_KEY"
+  exit
+fi
 echo "$PI_CODING_AGENT_DIR:$#:$1"' > pi
 chmod +x pi
 rehash
@@ -34,4 +38,9 @@ pick 2 profile >/dev/null
 cd "$HOME"
 [[ $(pi profile-status) == work* ]]
 if pi work --agent-dir test 2>/dev/null; then exit 1; fi
+export GOOGLE_CLOUD_PROJECT=original GOOGLE_CLOUD_QUOTA_PROJECT=original GOOGLE_CLOUD_LOCATION=region GOOGLE_CLOUD_API_KEY=fake
+print demo-project > "$HOME/.pi/agent/vertex-project"
+[[ $(pi vertex) == demo-project:demo-project:global: ]]
+[[ $(pi personal vertex) == original:original:region:fake ]]
+[[ $GOOGLE_CLOUD_PROJECT == original ]]
 print 'Profile tests passed'

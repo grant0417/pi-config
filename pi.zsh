@@ -71,5 +71,18 @@ pi() {
   [[ $choice == personal ]] && directory=$root/profiles/personal
   (umask 077; command mkdir -p -- "$directory") || return 1
   [[ -t 0 && -t 1 ]] && print -u2 "Pi · $choice"
-  (unset PI_CODING_AGENT_SESSION_DIR; PI_CODING_AGENT_DIR=$directory command pi "$@")
+  (
+    unset PI_CODING_AGENT_SESSION_DIR
+    if [[ -f $directory/vertex-project ]]; then
+      local project=$(<"$directory/vertex-project")
+      if [[ ! $project =~ '^[a-z][a-z0-9-]{4,28}[a-z0-9]$' ]]; then
+        print -u2 'Invalid Vertex AI project ID in vertex-project.'
+        return 1
+      fi
+      unset GOOGLE_CLOUD_API_KEY
+      export GOOGLE_CLOUD_PROJECT=$project GOOGLE_CLOUD_LOCATION=global
+      export GOOGLE_CLOUD_QUOTA_PROJECT=$project
+    fi
+    PI_CODING_AGENT_DIR=$directory command pi "$@"
+  )
 }
