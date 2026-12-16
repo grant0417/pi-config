@@ -1,11 +1,11 @@
 # pi-config
 
-My Pi launcher and home for shared extensions. Requires Pi on PATH and Python 3.9+.
+My Pi launcher and home for shared extensions. Requires Zsh and Pi on PATH.
 
 Clone into `~/Documents/pi-config` and add to your interactive shell config:
 
 ```sh
-pi() { python3 "$HOME/Documents/pi-config/launch.py" "$@"; }
+source "$HOME/Documents/pi-config/pi.zsh"
 ```
 
 | Command | Behavior |
@@ -19,7 +19,7 @@ pi() { python3 "$HOME/Documents/pi-config/launch.py" "$@"; }
 
 Work uses the existing `~/.pi/agent`. Personal starts clean under `~/.pi/profiles/personal`; use `/login` there. Configure favorites in each profile with `/scoped-models`, save with Ctrl+S, then use Ctrl+L to pick or Ctrl+P to cycle.
 
-Folder choices live in `~/.pi/profile-folders.json`, never in a project. A choice applies to all descendants, so avoid selecting your home directory unless you intend a broad default. Noninteractive calls through the function require a saved or explicit profile. Scripts invoking the Pi binary directly are unchanged.
+Folder choices live in `~/.pi/profile-folders/`, never in a project. A choice applies to all descendants, so avoid selecting your home directory unless you intend a broad default. Noninteractive calls through the function require a saved or explicit profile. Scripts invoking the Pi binary directly are unchanged.
 
 Profiles separate Pi's stored logins, settings and default session directories. They are not sandboxes: environment credentials, project settings, explicit session paths and filesystem access can cross profiles.
 
@@ -27,4 +27,4 @@ Profiles separate Pi's stored logins, settings and default session directories. 
 
 Keep reusable source in `extensions/`. To enable an extension, link its file into the desired profile's `extensions/` directory. Do not commit credentials, session logs, private instructions or live configuration.
 
-Run `python3 test_launch.py` to test against a fake Pi in a temporary home.
+Run `zsh -f test.zsh` (requires util-linux `script`) to test against a fake Pi in a temporary home.
